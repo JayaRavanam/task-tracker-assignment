@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="../src/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Task Tracker</h1>
+
+    <section class="card">
+      <h2>Create Task</h2>
+      <form id="taskForm">
+        <label>Title
+          <input name="title" id="title" required />
+        </label>
+        <label>Description
+          <textarea name="description" id="description"></textarea>
+        </label>
+        <label>Priority
+          <select name="priority" id="priority">
+            <option>Medium</option>
+            <option>High</option>
+            <option>Low</option>
+          </select>
+        </label>
+        <label>Due date
+          <input type="date" name="due_date" id="due_date" required />
+        </label>
+        <button type="submit">Create</button>
+        <div id="formMsg" class="muted"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Filters / Sort</h2>
+      <div class="controls">
+        <label>Status
+          <select id="filterStatus">
+            <option value="">All</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Done</option>
+          </select>
+        </label>
+
+        <label>Priority
+          <select id="filterPriority">
+            <option value="">All</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </label>
+
+        <label>Sort by
+          <select id="sortBy">
+            <option value="due_date">Due date</option>
+            <option value="created_at">Created at</option>
+            <option value="priority">Priority</option>
+          </select>
+        </label>
+
+        <label>Order
+          <select id="sortOrder">
+            <option value="asc">Asc</option>
+            <option value="desc">Desc</option>
+          </select>
+        </label>
+
+        <button id="applyFilters">Apply</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tasks</h2>
+      <div id="tasksList">Loading...</div>
+    </section>
+
+    <section class="card insights">
+      <h2>Smart Insights</h2>
+      <div id="insights">Loading...</div>
+    </section>
+  </div>
+
+  <script src="../src/app.js"></script>
+</body>
+</html>
